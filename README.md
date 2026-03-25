@@ -1,49 +1,57 @@
-# URLSafe Base64
-日本語のREADMEはこちらです: [README.ja.md](README.ja.md)
+# urlsafe-base64
 
-URL Safe Base64 encoding utility module for Deno applications.
+URL Safe Base64 encoding
 
-## Usage
+**Live demo**: https://code4fukui.github.io/urlsafe-base64/index.js";/
 
-```js
-import URLSafeBase64 from "https://code4fukui.github.io/urlsafe-base64/index.js";
-```
+**Version**: 1.0.0
 
-### .encode(buffer)
+## Technology Stack
 
-Encodes a buffer as a URL Safe Base64 string. This function encodes to the RFC 4648 Spec where '+' is encoded as '-' and '/' is encoded as '_'. The padding character '=' is removed.
+**Node.js / NPM Packages:**
 
-```javascript
-let randomURLSafeBase64;
-crypto.randomBytes(32, function(err, buf) {
-  if (err) {
-    throw err;
-    return;
-  };
-  randomURLSafeBase64 = URLSafeBase64.encode(buf);
-});
-```
+- `mocha@1.5.x`
+- `should@1.2.x`
 
-### .decode(string)
 
-Decodes a URL Safe Base64 string as a buffer.
+## Project Structure
 
-```js
-const someURLSafeBase64 = '';
-URLSafeBase64.decode(someURLSafeBase64); // returns a buffer
-```
+- `lib/` — Shared libraries and utilities
 
-### .validate(string)
+## Installation & Setup
 
-Validates a string if it is URL Safe Base64 encoded.
+### Prerequisites
 
-```js
-const validURLSafeBase64 = '';
-URLSafeBase64.validate(validURLSafeBase64); // returns true
+- Node.js (v16 or higher)
+- Npm
 
-const invalidURLSafeBase64 = '/+=='
-URLSafeBase64.validate(invalidURLSafeBase64); // returns false
-```
+### Steps
+
+1. Clone the repository
+
+   ```bash
+   git clone https://github.com/code4fukui/urlsafe-base64.git
+   cd urlsafe-base64
+   ```
+
+2. Install dependencies
+
+   ```bash
+   npm install
+   ```
+
+3. Run the project
+
+
+## Available Commands
+
+- `npm run test` — make test
+- `npm run unit` — make unit
+
+## Contributing
+
+Contributions are welcome. Please open an issue or pull request on GitHub.
 
 ## License
-This project is licensed under the [MIT License](LICENSE).
+
+MIT License. See [LICENSE](./LICENSE) for details.
